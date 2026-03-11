@@ -1,0 +1,44 @@
+import java.util.Scanner;
+
+public class StudentGradeCalculator {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int subjects;
+        double total = 0, average;
+        String grade;
+
+        System.out.print("Enter number of subjects: ");
+        subjects = sc.nextInt();
+
+        for (int i = 1; i <= subjects; i++) {
+            System.out.print("Enter marks for subject " + i + " (out of 100): ");
+            double marks = sc.nextDouble();
+            total += marks;
+        }
+
+        average = total / subjects;
+
+        // Grade calculation
+        if (average >= 90) {
+            grade = "A+";
+        } else if (average >= 75) {
+            grade = "A";
+        } else if (average >= 60) {
+            grade = "B";
+        } else if (average >= 50) {
+            grade = "C";
+        } else {
+            grade = "Fail";
+        }
+
+        // Display results
+        System.out.println("\n----- Result -----");
+        System.out.println("Total Marks: " + total);
+        System.out.println("Average Percentage: " + average + "%");
+        System.out.println("Grade: " + grade);
+
+        sc.close();
+    }
+}
