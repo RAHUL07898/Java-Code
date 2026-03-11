@@ -1,0 +1,60 @@
+import java.util.Scanner;
+
+public class CurrencyConverter {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int baseCurrency, targetCurrency;
+        double amount, convertedAmount = 0;
+
+        System.out.println("Select Base Currency:");
+        System.out.println("1. USD");
+        System.out.println("2. INR");
+        System.out.println("3. EUR");
+        System.out.print("Enter choice: ");
+        baseCurrency = sc.nextInt();
+
+        System.out.println("\nSelect Target Currency:");
+        System.out.println("1. USD");
+        System.out.println("2. INR");
+        System.out.println("3. EUR");
+        System.out.print("Enter choice: ");
+        targetCurrency = sc.nextInt();
+
+        System.out.print("\nEnter amount to convert: ");
+        amount = sc.nextDouble();
+
+        // Conversion logic
+        if (baseCurrency == 1 && targetCurrency == 2) {
+            convertedAmount = amount * 83; // USD to INR
+        } 
+        else if (baseCurrency == 2 && targetCurrency == 1) {
+            convertedAmount = amount / 83; // INR to USD
+        } 
+        else if (baseCurrency == 1 && targetCurrency == 3) {
+            convertedAmount = amount * 0.92; // USD to EUR
+        } 
+        else if (baseCurrency == 3 && targetCurrency == 1) {
+            convertedAmount = amount / 0.92; // EUR to USD
+        } 
+        else if (baseCurrency == 2 && targetCurrency == 3) {
+            convertedAmount = amount * 0.011; // INR to EUR
+        } 
+        else if (baseCurrency == 3 && targetCurrency == 2) {
+            convertedAmount = amount * 90; // EUR to INR
+        } 
+        else if (baseCurrency == targetCurrency) {
+            convertedAmount = amount;
+        } 
+        else {
+            System.out.println("Invalid currency selection.");
+            return;
+        }
+
+        System.out.println("\nConverted Amount: " + convertedAmount);
+
+        sc.close();
+    }
+}
